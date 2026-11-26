@@ -49,7 +49,7 @@ function Index() {
               target="_blank"
               rel="noopener noreferrer"
               className={`group flex items-center gap-4 rounded-2xl px-5 py-4 font-semibold transition-all hover:-translate-y-0.5 hover:shadow-brand ${
-                highlight ? "bg-brand-gradient font-bold text-navy" : "border border-border bg-card text-card-foreground"
+                highlight ? "bg-brand-action font-bold text-brand-action-foreground" : "border border-border bg-card text-card-foreground"
               }`}
             >
               <Icon className={`h-5 w-5 ${highlight ? "" : "text-primary"}`} />

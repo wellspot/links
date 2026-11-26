@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 
 const links = [
   { label: "Anunciar meu espaço", href: "https://wellspot.com.br/anunciar", icon: Megaphone, highlight: true },
-  { label: "Encontrar espaço", href: "https://wellspot.com.br/clinicas", icon: Search },
+  { label: "Buscar espaço para atender", href: "https://wellspot.com.br/clinicas", icon: Search },
   { label: "WellSpot", href: "https://wellspot.com.br", icon: Globe },
   { label: "WhatsApp", href: "https://wa.me/5581920090013", icon: MessageCircle },
   { label: "Instagram", href: "https://www.instagram.com/wellspot.saude/", icon: Instagram },
@@ -34,8 +34,9 @@ function Index() {
         <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-card shadow-brand">
           <img src={logo.url} alt="Logo WellSpot" className="h-16 w-16" />
         </div>
-        <h1 className="mt-5 font-display text-3xl font-bold text-foreground">
-          Well<span className="text-brand-gradient">Spot</span>
+        <h1 className="mt-5 font-display text-3xl leading-none tracking-tight text-navy">
+          <span className="font-extrabold">Well</span>
+          <span className="font-normal">Spot</span>
         </h1>
         <p className="mt-2 text-center text-muted-foreground">
           Consultórios e espaços de saúde para locação por turno.
@@ -48,7 +49,7 @@ function Index() {
               target="_blank"
               rel="noopener noreferrer"
               className={`group flex items-center gap-4 rounded-2xl px-5 py-4 font-semibold transition-all hover:-translate-y-0.5 hover:shadow-brand ${
-                highlight ? "bg-brand-gradient text-primary-foreground" : "border border-border bg-card text-card-foreground"
+                highlight ? "bg-brand-gradient font-bold text-navy" : "border border-border bg-card text-card-foreground"
               }`}
             >
               <Icon className={`h-5 w-5 ${highlight ? "" : "text-primary"}`} />

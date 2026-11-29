@@ -121,6 +121,55 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    const measurementId = "G-SCBEFR51KM";
+    const analyticsWindow = window as Window & {
+      dataLayer?: IArguments[];
+      gtag?: (...args: unknown[]) => void;
+      wellspotGaInitialized?: boolean;
+      wellspotGaLastTrackedPage?: string;
+    };
+
+    if (!analyticsWindow.wellspotGaInitialized) {
+      analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
+      analyticsWindow.gtag =
+        analyticsWindow.gtag ??
+        function () {
+          analyticsWindow.dataLayer?.push(arguments);
+        };
+
+      if (!document.querySelector("script[data-wellspot-ga]")) {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        script.dataset.wellspotGa = "true";
+        document.head.appendChild(script);
+      }
+
+      analyticsWindow.gtag("js", new Date());
+      analyticsWindow.gtag("config", measurementId, { send_page_view: false });
+      analyticsWindow.wellspotGaInitialized = true;
+    }
+
+    const trackPageView = (path: string) => {
+      if (path === analyticsWindow.wellspotGaLastTrackedPage) return;
+      analyticsWindow.wellspotGaLastTrackedPage = path;
+      analyticsWindow.gtag?.("event", "page_view", {
+        page_path: path,
+        page_location: `${window.location.origin}${path}`,
+        page_title: document.title,
+      });
+    };
+
+    const location = router.state.location;
+    trackPageView(`${location.pathname}${location.searchStr}`);
+
+    return router.subscribe("onResolved", ({ toLocation }) => {
+      trackPageView(`${toLocation.pathname}${toLocation.searchStr}`);
+    });
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

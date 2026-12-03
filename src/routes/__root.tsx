@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { DEFAULT_GA_MEASUREMENT_ID, initAnalytics, trackPageView } from "../lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -96,7 +97,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "https://wellspot.com.br/icon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -124,44 +128,11 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const measurementId = "G-SCBEFR51KM";
-    const analyticsWindow = window as Window & {
-      dataLayer?: IArguments[];
-      gtag?: (...args: unknown[]) => void;
-      wellspotGaInitialized?: boolean;
-      wellspotGaLastTrackedPage?: string;
-    };
+    const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID;
+    // Skip analytics in dev / Lovable preview so test traffic does not reach production GA4.
+    if (import.meta.env.DEV || !measurementId) return;
 
-    if (!analyticsWindow.wellspotGaInitialized) {
-      analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
-      analyticsWindow.gtag =
-        analyticsWindow.gtag ??
-        function () {
-          analyticsWindow.dataLayer?.push(arguments);
-        };
-
-      if (!document.querySelector("script[data-wellspot-ga]")) {
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-        script.dataset.wellspotGa = "true";
-        document.head.appendChild(script);
-      }
-
-      analyticsWindow.gtag("js", new Date());
-      analyticsWindow.gtag("config", measurementId, { send_page_view: false });
-      analyticsWindow.wellspotGaInitialized = true;
-    }
-
-    const trackPageView = (path: string) => {
-      if (path === analyticsWindow.wellspotGaLastTrackedPage) return;
-      analyticsWindow.wellspotGaLastTrackedPage = path;
-      analyticsWindow.gtag?.("event", "page_view", {
-        page_path: path,
-        page_location: `${window.location.origin}${path}`,
-        page_title: document.title,
-      });
-    };
+    initAnalytics(measurementId);
 
     const location = router.state.location;
     trackPageView(`${location.pathname}${location.searchStr}`);

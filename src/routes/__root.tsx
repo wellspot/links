@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { DEFAULT_GA_MEASUREMENT_ID, initAnalytics, trackPageView } from "../lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -96,7 +97,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "https://wellspot.com.br/icon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -121,6 +125,22 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID;
+    // Skip analytics in dev / Lovable preview so test traffic does not reach production GA4.
+    if (import.meta.env.DEV || !measurementId) return;
+
+    initAnalytics(measurementId);
+
+    const location = router.state.location;
+    trackPageView(`${location.pathname}${location.searchStr}`);
+
+    return router.subscribe("onResolved", ({ toLocation }) => {
+      trackPageView(`${toLocation.pathname}${toLocation.searchStr}`);
+    });
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

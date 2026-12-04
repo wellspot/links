@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  # Lovable commits straight to main, so main runs the checks too: its commits never go through a pull request.
+  push:
+    branches: [main]
+  schedule:
+    # Weekly, so a dependency that breaks under an unchanged lockfile still surfaces.
+    - cron: "0 9 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # One job: GitHub bills each job by the whole minute, and the checks together take about one.
+    name: Format, lint, types, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+      # --frozen-lockfile: a package.json change without its bun.lock fails here, not on Lovable's build.
+      # --ignore-scripts: no install script (husky's prepare included) runs in CI.
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run format:check
+      - run: bun run lint
+      - run: bun run type-check
+      - run: bun run test
+      - run: bun run build

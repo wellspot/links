@@ -8,8 +8,10 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "format": "prettier --write .",
+    "lint": "eslint --max-warnings 0 --cache --cache-location node_modules/.cache/eslint/ .",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write --cache .",
+    "format:check": "prettier --check --cache .",
     "test": "vitest run",
     "test:watch": "vitest"
   },

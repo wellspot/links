@@ -41,5 +41,11 @@ export default tseslint.config(
     files: ["src/components/ui/**/*.tsx"],
     rules: { "react-refresh/only-export-components": "off" },
   },
+  {
+    // TanStack Router file routes export `Route` beside their components by convention, and the router plugin handles
+    // their HMR. eslint-plugin-react-refresh 0.5 no longer treats `createFileRoute(...)(...)` as a HOC.
+    files: ["src/routes/**/*.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
   eslintPluginPrettier,
 );

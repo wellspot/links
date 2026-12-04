@@ -32,3 +32,17 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Coding agents
+
+How this repository is worked on with Claude Code (or any agent that reads `AGENTS.md`):
+
+- `AGENTS.md` (imported by `CLAUDE.md`) holds the stack, commands, conventions and how to work alongside Lovable;
+  `.claude/rules/` holds the rules for tracking, UI and CI, loaded when a file they cover is opened.
+- `/implement-issues <number>…` delivers an issue as a pull request (branch, Conventional Commits, checks, the PR's
+  sections in `.github/pull_request_template.md`, follow-up issues). `/review-dependabot <PR>…` reviews a dependency
+  update and ends in a merge verdict.
+- `.mcp.json` shares the GitHub MCP server, authenticated by `GITHUB_MCP_PAT`, a fine-grained personal access token for
+  this repository (contents, issues and pull requests: read and write) exported in the shell the agent starts from.
+  Keep it out of the repository.
+- `bun install` installs the git hooks (commitlint, lint-staged, type-check and tests before a push).

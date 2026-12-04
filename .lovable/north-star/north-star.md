@@ -1,9 +1,9 @@
 <!-- Lovable wrote this file; it is not part of your task. Keep it, and ask the user before deleting or reverting it. -->
 
-# Estrela-guia
+# North star
 
-Profissionais de saúde encontram salas para atender pacientes, e donos de espaço os ocupam.
+Health professionals find rooms to see their patients, and space owners fill them.
 
-## Métrica
+## Metric
 
-Visitantes que abrem um dos links da página a cada semana
+Visitors who open one of the page's links each week

@@ -1,14 +1,16 @@
 # Wellspot
 
-quero criar uma pagina no estilo linktree para colocar os contatos da wellspot.
+WellSpot's link-in-bio page: one page, in the brand's visual identity, with the links WellSpot shares on social
+media:
 
-- Anunciar meu espaço: https://wellspot.com.br/anunciar
-- Encontrar espaço: https://wellspot.com.br/clinicas
-- WellSpot: https://wellspot.com.br
+- "Anunciar meu espaço" (announce a space): https://wellspot.com.br/anunciar
+- "Buscar espaço para atender" (find a space): https://wellspot.com.br/clinicas
+- WellSpot, the main site: https://wellspot.com.br
 - WhatsApp: https://wa.me/5581920090013
-- intagram: https://www.instagram.com/wellspot.saude/
+- Instagram: https://www.instagram.com/wellspot.saude/
 
-Busque no wellspot.com.br para criar a uma pagina utilizando os logos e a identidade visual do site
+Links to `wellspot.com.br` carry the visit's UTM parameters, so the marketplace sees where its visitors came from.
+The page's copy is in Brazilian Portuguese.
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -24,14 +26,16 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? You need [Bun](https://bun.sh), the project's package manager (`bun.lock` is the lockfile).
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+`AGENTS.md` lists the other commands (lint, type-check, format, tests and build).
 
 ## Coding agents
 
